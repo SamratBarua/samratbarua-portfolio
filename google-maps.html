@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2563eb">
+  <title>Fixing wrong pins in Google Maps: a UX case study · Samrat Barua</title>
+  <meta name="description" content="A student concept for improving location accuracy in Google Maps through crowd confirmation, UX best practices and AI.">
+  <meta property="og:title" content="Fixing wrong pins in Google Maps: a UX case study">
+  <meta property="og:description" content="A student concept for improving location accuracy through crowd confirmation, UX best practices and AI.">
+  <meta property="og:image" content="images/google-maps/hero-maps-browser.jpg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="container study">
+
+    <p class="back"><a href="index.html#work">← Back to Samrat Barua</a></p>
+
+    <header class="study-head">
+      <p class="kicker">UX case study · Concept project · November 2024</p>
+      <h1>Fixing wrong pins in Google Maps</h1>
+      <p class="lede">Improving location accuracy through crowd confirmation, UX best practices and AI.</p>
+    </header>
+
+    <table class="table meta">
+      <tbody>
+        <tr><th>Type</th><td>Self-initiated student concept. Not affiliated with or commissioned by Google.</td></tr>
+        <tr><th>My role</th><td>Research and concept design</td></tr>
+        <tr><th>Methods</th><td>Desk research, App Store review analysis, user flow, mobile screen design</td></tr>
+        <tr><th>Category</th><td>UI/UX</td></tr>
+      </tbody>
+    </table>
+
+    <figure class="figure shot">
+      <img src="images/google-maps/hero-maps-browser.jpg" alt="Google Maps open in a browser window" width="1440" height="831">
+    </figure>
+
+    <div class="glance">
+      <div><span class="label">The problem</span>Wrong pins and outdated roads send people to the wrong place.</div>
+      <div><span class="label">The approach</span>Read what frustrated users actually say, and find the pattern.</div>
+      <div><span class="label">The idea</span>Let drivers confirm or correct a location at arrival, and use public permit data to keep routes current.</div>
+    </div>
+
+    <section>
+      <h2>Overview</h2>
+      <p>In this case study I examine one of the core problems with Google Maps, location accuracy, and suggest how crowd posting can help Google solve it.</p>
+      <p>Maps is one of the most used apps in the world, and most of the time it works. But when a pin is in the wrong place or a road has changed, the app confidently sends people somewhere they didn't mean to go. I wanted to understand how often that happens, how users describe it, and what a fix could look like inside the app people already use.</p>
+    </section>
+
+    <section>
+      <h2>The problem</h2>
+      <p>Google Maps has a location accuracy issue that accounts for a large share of the negative reviews in the Apple App Store, Google Play and elsewhere.</p>
+      <p>When the map is wrong, the cost isn't only a few lost minutes. Drivers arrive at the wrong building, delivery workers lose time on every stop, and people rely on directions in places they don't know. Some of these situations can have life threatening consequences, for example when someone needs to reach an exact address quickly.</p>
+    </section>
+
+    <section>
+      <h2>Research</h2>
+      <p>As a student, desk research was my approach to identifying user pain points and goals. I also used it to better understand Google and its objectives for Maps.</p>
+      <p>I started with user reviews of Google Maps on the Apple App Store, filtered to the ones marked "most critical". The app's overall rating was high when I looked, 4.7 out of 5 from 6.4 million ratings, so I was looking for what keeps going wrong for the people who are unhappy.</p>
+
+      <figure class="figure shot">
+        <img src="images/google-maps/app-store-reviews.jpg" alt="Google Maps ratings and reviews on the App Store, showing several critical reviews" loading="lazy" width="1600" height="1048">
+        <figcaption>Critical App Store reviews of Google Maps. The same complaint shows up again and again: the map takes people to the wrong place.</figcaption>
+      </figure>
+
+      <h3>What the reviews kept saying</h3>
+      <ul class="points">
+        <li><strong>Pins in the wrong place.</strong> Address markers sit far from the real building, sometimes with two different numbers on one house.</li>
+        <li><strong>The map lags behind real roads.</strong> New roads, new addresses and partly built neighborhoods are missing or routed incorrectly.</li>
+        <li><strong>Wrong destinations and travel times.</strong> Reviewers describe being led to the wrong destination, or told a 20 minute trip will take hours.</li>
+        <li><strong>Fixes don't stick.</strong> Even after someone reports a correct address, the wrong marker can stay on the map.</li>
+      </ul>
+
+      <figure class="figure shot">
+        <img src="images/google-maps/single-review.jpg" alt="A one-star App Store review titled Too many incorrectly positioned address markers" loading="lazy" width="1600" height="1066">
+        <figcaption>One review that captures the core issue. A volunteer contributor in Concord, New Hampshire describes many misplaced address markers, and notes that fixing an address adds a new one while the wrong marker stays.</figcaption>
+      </figure>
+
+      <p>This review is representative of the common theme I focused on, and I used it as validation of the core issue. It also showed me something encouraging: some users already volunteer to fix the map. They just need a simple, trustworthy way to do it.</p>
+    </section>
+
+    <section>
+      <h2>The idea</h2>
+      <p>My solution has two parts that work together.</p>
+      <div class="two-col">
+        <div class="card">
+          <h3>1. Crowd confirmation</h3>
+          <p>Ask the people who just made the trip. When a driver arrives, Maps asks one quick question about how the navigation went, with an easy way to add a correction. When several people confirm the same problem, the map has strong evidence to fix it.</p>
+        </div>
+        <div class="card">
+          <h3>2. AI with public data</h3>
+          <p>Use AI to connect specific data points and update suggested routes in real time, based on road construction permits from the U.S. Army Corps of Engineers and local county and state databases. That way the map can know about a change before users run into it.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>User flow</h2>
+      <ol class="flow">
+        <li><span>Start navigation</span> to a destination as usual.</li>
+        <li><span>Drive with a correction button</span> available on the map, without extra steps getting in the way.</li>
+        <li><span>Arrive</span> and see a short prompt: how was the navigation on this trip?</li>
+        <li><span>Rate the trip</span> with one tap, or choose Add Correction if the pin or route was wrong.</li>
+        <li><span>Confirm with the crowd</span>: matching reports from other drivers help verify the correction.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Design</h2>
+      <p>Below are the pre-final screens of the suggested solution.</p>
+      <div class="phones">
+        <figure>
+          <img src="images/google-maps/screen-navigating.png" alt="Navigation screen with turn-by-turn directions and a correction button on the map" loading="lazy" width="390" height="844">
+          <figcaption><strong>During the trip.</strong> Turn-by-turn navigation stays the same. A correction button sits on the map for when something is clearly wrong.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/google-maps/screen-arrived.png" alt="Arrival screen asking how the navigation was on this trip, with five face ratings and an Add Correction button" loading="lazy" width="390" height="844">
+          <figcaption><strong>On arrival.</strong> One question, five faces, and Add Correction. Feedback is collected when the trip is over, while the details are still fresh.</figcaption>
+        </figure>
+      </div>
+
+      <h3>Design choices</h3>
+      <ul class="points">
+        <li><strong>Ask at the right moment.</strong> The main prompt appears after arrival, not while someone is driving.</li>
+        <li><strong>Make it one tap.</strong> A face rating takes a second, so more people answer. Detail is optional.</li>
+        <li><strong>Stay familiar.</strong> The screens follow the look of the existing app, so nothing new has to be learned.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>What I'd do next</h2>
+      <ul class="points">
+        <li><strong>Finish the screens.</strong> Present them in iPhone mockups and design the full correction flow.</li>
+        <li><strong>Test with real users.</strong> Check whether drivers notice the arrival prompt and find Add Correction easy to use.</li>
+        <li><strong>Define the trust rules.</strong> Decide how many matching reports it should take before a correction goes live.</li>
+      </ul>
+      <p class="note">This is a concept project I made as a student. Google Maps is a trademark of Google. The reviews shown are public App Store reviews.</p>
+    </section>
+
+    <p class="back bottom"><a href="index.html#work">← Back to all work</a></p>
+  </main>
+
+  <footer class="footer">
+    <p>© Samrat Barua</p>
+  </footer>
+</body>
+</html>
