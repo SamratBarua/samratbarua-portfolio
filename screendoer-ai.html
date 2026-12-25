@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2563eb">
+  <title>ScreenDoer AI: a desktop assistant that points instead of clicking · Samrat Barua</title>
+  <meta name="description" content="A local-first desktop AI assistant that explains your screen and points at the next step, while you do every click.">
+  <meta property="og:title" content="ScreenDoer AI: a desktop assistant that points instead of clicking">
+  <meta property="og:description" content="A local-first desktop AI assistant that explains your screen and points at the next step, while you do every click.">
+  <link rel="stylesheet" href="css/style.css?v=3">
+</head>
+<body>
+  <nav class="topnav" aria-label="Sections">
+    <div class="topnav-inner">
+      <a class="nav-brand" href="index.html">Samrat Barua</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#work">Work</a>
+        <a class="nav-case" href="google-maps.html">Case studies</a>
+        <a href="index.html#experience">Experience</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+  <main class="container study">
+
+    <p class="back"><a href="index.html#work">← Back to Samrat Barua</a></p>
+
+    <header class="study-head">
+      <p class="kicker">Personal project · Desktop AI app · December 2026</p>
+      <h1>ScreenDoer AI</h1>
+      <p class="lede">A desktop assistant that explains your screen and points at the next step, while you do every click.</p>
+    </header>
+
+    <table class="table meta">
+      <tbody>
+        <tr><th>Type</th><td>Desktop app for Windows, macOS and Linux</td></tr>
+        <tr><th>Built with</th><td>Electron, TypeScript, React, SQLite, Ollama</td></tr>
+        <tr><th>Version</th><td>0.1.0</td></tr>
+        <tr><th>Status</th><td>Working first version, tested; source code is private for now</td></tr>
+      </tbody>
+    </table>
+
+    <div class="glance">
+      <div><span class="label">The problem</span>AI agents that click for you still miss often, and text on the screen can steer them.</div>
+      <div><span class="label">The approach</span>Let the AI explain and point, and leave every click to the person.</div>
+      <div><span class="label">The result</span>A local-first app that checks each position before it shows it, and asks before anything leaves the computer.</div>
+    </div>
+
+    <section>
+      <h2>Overview</h2>
+      <p>ScreenDoer AI is for people who need help with software, not a replacement for using it. You share a screen or a window, ask something like "How do I export this?", and it answers in plain words and draws a marker on the control to use next. It never clicks, types or runs anything. You do the step, then press "I did this" for the next one, or "Look again" if the screen changed.</p>
+      <p>I built it because agents that act on the screen are moving into everyday software, but published benchmarks show they still misplace clicks often, and that pop-ups and other text on the screen can trick them. An agent that clicks the wrong thing does it with your account. An assistant that only points can at worst give a wrong hint, and you can see it before you act.</p>
+    </section>
+
+    <section>
+      <h2>How it stays trustworthy</h2>
+      <div class="two-col">
+        <div class="card">
+          <h3>The model proposes, code decides</h3>
+          <p>The AI names the control and where it thinks it is. The app then looks for that label in text it reads on the screen itself. A found label gets a solid marker, an icon with no label gets a dashed best guess, and a label it can't find gets no marker at all.</p>
+        </div>
+        <div class="card">
+          <h3>Your screen stays yours</h3>
+          <p>By default the AI runs on your own computer through Ollama. A screen picture goes to a cloud model only after you approve it, and a label under the message box always says where the next message will go. Text that looks like a password or card number is blacked out first.</p>
+        </div>
+        <div class="card">
+          <h3>Screen text is data, not orders</h3>
+          <p>The AI has no tools. It can't click, type, open files or run commands, so text planted on a web page or in an email can't make it act. Everything drawn on the screen is decided by code outside the model.</p>
+        </div>
+        <div class="card">
+          <h3>Bring your own AI</h3>
+          <p>People can also connect their own OpenAI, Anthropic, Google Gemini, Groq or OpenRouter account. There is no server of mine in between, so no backend ever holds anyone's screen content.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>How a question flows</h2>
+      <ol class="flow">
+        <li><span>Share a screen</span> or a single window. The app hides itself and takes one picture, kept in memory only.</li>
+        <li><span>Ask a question</span> in plain words. The privacy check decides which AI may answer before anything is sent.</li>
+        <li><span>Read the answer</span> as steps in text, so the overlay is never the only way to follow along.</li>
+        <li><span>See the marker</span> on the next control, after the app checks the screen hasn't changed.</li>
+        <li><span>Do the step yourself</span>, then move on or ask it to look again.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Testing</h2>
+      <ul class="points">
+        <li><strong>All 76 automated tests passed.</strong> 70 unit, database and integration tests, plus 6 tests that drive the packaged app itself on Linux. Type checks, code style checks and a dependency security audit were clean.</li>
+        <li><strong>Testing caught a privacy bug.</strong> The packaged app was quietly contacting Google at every launch to download a spell-check dictionary. I switched that off, and a test now fails if the app contacts any server at startup other than a local Ollama.</li>
+        <li><strong>A visual check caught what tests couldn't.</strong> The marker's border was covering the very word it pointed at. The tests passed because the position was right, so I fixed it from the screenshots and reran the suite.</li>
+        <li><strong>It runs on Windows.</strong> The Windows build starts and runs on my own PC, and a 7-billion-parameter local vision model (Qwen2.5-VL) correctly read a test screen through Ollama.</li>
+      </ul>
+      <p>What I haven't measured yet is how often real AI models point at the right control. That's the next round of testing.</p>
+    </section>
+
+    <section>
+      <h2>Accessibility</h2>
+      <p>The app works fully from the keyboard, follows the system's reduced-motion setting, offers text sizes from 90% to 150% and a stronger-contrast theme, and uses a typeface designed for readers with low vision. The goal is WCAG 2.2 level AA. No formal audit has been done yet, so I don't claim it.</p>
+    </section>
+
+    <section>
+      <h2>What I'd do next</h2>
+      <ul class="points">
+        <li><strong>Measure the pointing.</strong> Test real models on real apps and count how often the marker lands on the right control.</li>
+        <li><strong>Finish Windows and Mac testing.</strong> Try screen sharing, the overlay and the Ollama connection inside the app on both systems.</li>
+        <li><strong>Test with people.</strong> Watch whether first-time users find the steps and markers easy to follow.</li>
+      </ul>
+      <p class="note">ScreenDoer AI is a personal project. Product names mentioned belong to their owners.</p>
+    </section>
+
+    <p class="back bottom"><a href="index.html#work">← Back to all work</a></p>
+  </main>
+
+  <footer class="footer">
+    <p>© Samrat Barua</p>
+  </footer>
+</body>
+</html>
