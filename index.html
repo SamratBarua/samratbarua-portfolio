@@ -125,6 +125,29 @@
       </article>
     </section>
 
+    <section id="open-source">
+      <h2>Open source</h2>
+      <p>Merged contributions to <a href="https://github.com/sqlfluff/sqlfluff" target="_blank" rel="noopener">SQLFluff</a>, a widely used open-source SQL linter and formatter. Both teach its MySQL dialect to read statements it couldn't parse before, with new test cases for each.</p>
+      <article class="case">
+        <p class="kicker">SQLFluff · Merged December 2026</p>
+        <h3>MySQL: parse GET CURRENT/STACKED DIAGNOSTICS and statement information items</h3>
+        <ul>
+          <li><strong>WHAT I DID</strong> Extended the MySQL dialect so SQLFluff reads GET CURRENT DIAGNOSTICS and GET STACKED DIAGNOSTICS, including statement information items, the way they're used inside error handlers. Added test cases for each form and updated the existing MySQL and MariaDB tests.</li>
+          <li><strong>RESULT</strong> Reviewed by a maintainer and merged into SQLFluff's main branch.</li>
+        </ul>
+        <a class="more" href="https://github.com/sqlfluff/sqlfluff/pull/9679" target="_blank" rel="noopener">See pull request #9679 →</a>
+      </article>
+      <article class="case">
+        <p class="kicker">SQLFluff · Merged December 2026</p>
+        <h3>MySQL: parse CHANGE REPLICATION SOURCE TO</h3>
+        <ul>
+          <li><strong>WHAT I DID</strong> Added support for MySQL's CHANGE REPLICATION SOURCE TO statement, used to set up database replication, with its options and new keywords, plus a test file covering its forms.</li>
+          <li><strong>RESULT</strong> Approved by a maintainer and merged into SQLFluff's main branch.</li>
+        </ul>
+        <a class="more" href="https://github.com/sqlfluff/sqlfluff/pull/9683" target="_blank" rel="noopener">See pull request #9683 →</a>
+      </article>
+    </section>
+
     <section id="about">
       <h2>Part analyst, part tester, part storyteller</h2>
       <p>I'm a business analyst and technologist with experience across government operations, systems administration, software testing, customer support and visual media production.</p>
